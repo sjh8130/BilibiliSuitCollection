@@ -1,8 +1,8 @@
 {
 	"id":10556,
 	"text":"Gen.G战队表情包",
-	"url":"https://i0.hdslb.com/bfs/garb/7c6613328c8c151d2fd6aa5700b8a07eaf890385.png",
-	"mtime":1794394861,
+	"url":"https://i0.hdslb.com/bfs/garb/item/38a003a21eef02121b3a112301645e1b7f4223e1.png",
+	"mtime":1794451159,
 	"type":3,
 	"attr":28,
 	"meta":{
@@ -20,6 +20,18 @@
 			"meta":{
 				"size":2,
 				"alias":"插兜"
+			}
+		},
+		{
+			"id":151880,
+			"package_id":10556,
+			"text":"[Gen.G战队表情包_不OK]",
+			"url":"https://i0.hdslb.com/bfs/garb/item/948130c7f2955580cf32fac71d081d22bb01079b.png",
+			"mtime":1794451152,
+			"type":3,
+			"meta":{
+				"size":2,
+				"alias":"不OK"
 			}
 		},
 		{
@@ -44,6 +56,18 @@
 			"meta":{
 				"size":2,
 				"alias":"喝水"
+			}
+		},
+		{
+			"id":151882,
+			"package_id":10556,
+			"text":"[Gen.G战队表情包_OK]",
+			"url":"https://i0.hdslb.com/bfs/garb/item/fc1b57559b2623c8d10cc237ad3c530f2d544c9a.png",
+			"mtime":1794451152,
+			"type":3,
+			"meta":{
+				"size":2,
+				"alias":"OK"
 			}
 		},
 		{

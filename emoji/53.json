@@ -2,7 +2,7 @@
 	"id":53,
 	"text":"热词系列一",
 	"url":"https://i0.hdslb.com/bfs/emote/3e2f1385777a3428f413dea75755abb5d4fd7b08.png",
-	"mtime":1794208164,
+	"mtime":1795148428,
 	"type":1,
 	"attr":2,
 	"meta":{
@@ -1789,6 +1789,20 @@
 			"meta":{
 				"size":2,
 				"alias":"一剑开皇"
+			}
+		},
+		{
+			"id":151569,
+			"package_id":53,
+			"text":"[家庭教师_Ciao]",
+			"url":"https://i0.hdslb.com/bfs/emote/9cb2c7ceca44c9a2e6184640841c64cd87facab9.png",
+			"mtime":1795148428,
+			"type":8,
+			"meta":{
+				"size":2,
+				"label_text":"限时",
+				"label_color":"#FF20AAe2",
+				"alias":"Ciao"
 			}
 		}
 	]

@@ -2,7 +2,7 @@
 	"id":1,
 	"text":"小黄脸",
 	"url":"https://i0.hdslb.com/bfs/emote/3087d273a78ccaff4bb1e9972e2ba2a7583c9f11.png",
-	"mtime":1784613867,
+	"mtime":1794712645,
 	"type":1,
 	"attr":322,
 	"meta":{
@@ -2803,6 +2803,30 @@
 			"meta":{
 				"size":1,
 				"alias":"加油"
+			}
+		},
+		{
+			"id":152292,
+			"package_id":1,
+			"text":"[我们是冠军]",
+			"url":"https://i0.hdslb.com/bfs/emote/f16ee2d3469da4b54e7273e609bc060cc165dfd1.png",
+			"mtime":1794711779,
+			"type":1,
+			"meta":{
+				"size":1,
+				"alias":"我们是冠军"
+			}
+		},
+		{
+			"id":152293,
+			"package_id":1,
+			"text":"[BLG战队]",
+			"url":"https://i0.hdslb.com/bfs/emote/8612e5a3ab338a16b7db58d1a85fa1ecdf31f7a4.png",
+			"mtime":1794711779,
+			"type":1,
+			"meta":{
+				"size":1,
+				"alias":"BLG战队"
 			}
 		}
 	]
