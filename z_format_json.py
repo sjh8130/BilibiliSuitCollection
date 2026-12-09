@@ -23,7 +23,7 @@ if __name__ == "__main__":
                     _main(pp)
             else:
                 _main(p)
-    except Exception as e:  # ruff:ignore[blind-except]
+    except Exception as e:
         import time
 
         print(e)

@@ -51,5 +51,5 @@ if __name__ == "__main__":
                 pbar.desc = file.stem
                 _main(file)
     except Exception as e:
-        log.exception(str(file))  # pyright: ignore[reportPossiblyUnboundVariable]
+        log.exception(str(file))
         log.exception(e)

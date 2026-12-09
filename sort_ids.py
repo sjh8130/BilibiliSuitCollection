@@ -39,8 +39,8 @@ def reg_bv(d: Properties) -> None:
         return
     for s in ["head_myself_mp4_bg", "head_myself_mp4_bg_list"]:
         if s in d:
-            fs = rg1.sub("__bilivideo__", d[s])  # ty:ignore[invalid-key]
-            d[s] = rg2.sub("", fs)  # ty:ignore[invalid-key]
+            fs = rg1.sub("__bilivideo__", d[s])  # ty:ignore[invalid-typed-dict-key]
+            d[s] = rg2.sub("", fs)  # ty:ignore[invalid-typed-dict-key]
 
 
 def _p_main(item: X1) -> None:
@@ -70,16 +70,17 @@ def _p_main(item: X1) -> None:
         if isinstance(item[S].get("thumbup"), list):
             sort_list_dict(item[S]["thumbup"])
         if isinstance(item[S].get("emoji_package"), list):
-            sort_p6_emoji(item[S]["emoji_package"])  # pyright: ignore[reportArgumentType]  # ty:ignore[invalid-argument-type]
+            sort_p6_emoji(item[S]["emoji_package"])  # ty:ignore[invalid-argument-type]
+            sort_list_dict(item[S]["emoji_package"])
     match c:
         case 1:
             pass
         case 2:
             if item[P].get("image", "") == AA and item[P].get("image_preview_small", "") == BB and item[P].get("sale_type", "") == "collect_card":
-                item[P].pop("image")  # ty:ignore[call-non-callable]
-                item[P].pop("image_preview_small")  # ty:ignore[call-non-callable]
-                item[P].pop("sale_type")  # ty:ignore[call-non-callable]
-                item[P]["X_Part2_collect_card"] = 1  # pyright: ignore[reportGeneralTypeIssues, reportArgumentType]
+                item[P].pop("image")  # ty:ignore[not-callable]
+                item[P].pop("image_preview_small")  # ty:ignore[not-callable]
+                item[P].pop("sale_type")  # ty:ignore[not-callable]
+                item[P]["X_Part2_collect_card"] = 1
         case 3:
             pass
         case 4:
@@ -88,7 +89,7 @@ def _p_main(item: X1) -> None:
             pass
         case 6:
             with contextlib.suppress(KeyError):
-                del item["fan_user"]["avatar"]  # pyright: ignore[reportGeneralTypeIssues]  # ty:ignore[invalid-argument-type]
+                del item["fan_user"]["avatar"]  # ty:ignore[invalid-argument-type]
             if S in item and "skin" in item[S]:
                 for xx in item[S]["skin"]:
                     if "head_myself_mp4_bg" in xx[P] or "head_myself_mp4_bg_list" in xx[P]:
@@ -97,10 +98,10 @@ def _p_main(item: X1) -> None:
             pass
         case 8:
             if item[P].get("image", "") == CC and item[P].get("image_preview_small", "") == BB and item[P].get("sale_type", "") == "collect_card":
-                item[P].pop("image")  # ty:ignore[call-non-callable]
-                item[P].pop("image_preview_small")  # ty:ignore[call-non-callable]
-                item[P].pop("sale_type")  # ty:ignore[call-non-callable]
-                item[P]["X_Part8_collect_card"] = 1  # pyright: ignore[reportGeneralTypeIssues, reportArgumentType]
+                item[P].pop("image")  # ty:ignore[not-callable]
+                item[P].pop("image_preview_small")  # ty:ignore[not-callable]
+                item[P].pop("sale_type")  # ty:ignore[not-callable]
+                item[P]["X_Part8_collect_card"] = 1
         case 9:
             pass
         case 10:
@@ -126,6 +127,7 @@ def _p_main(item: X1) -> None:
     del_keys(item, "fan_user", _EMPTY_FAN_USER, recursive=False)
     del_keys(item, "finish_sources", None)
     del_keys(item, "first_up", operator=OPR.ANY)
+    del_keys(item, "goods_type", operator=OPR.ANY)
     del_keys(item, "grant_time", "")
     del_keys(item, "gray_rule_type", operator=OPR.ANY)
     del_keys(item, "gray_rule", operator=OPR.ANY)
@@ -165,6 +167,7 @@ def _p_main(item: X1) -> None:
     del_keys(item, "realname_auth", operator=OPR.ANY)
     del_keys(item, "recently_used", operator=OPR.ANY)
     del_keys(item, "recommend", operator=OPR.ANY)
+    del_keys(item, "resource_type", "0")
     del_keys(item, "ref_mid", "0")
     del_keys(item, "removable", operator=OPR.ANY)
     del_keys(item, "sale_count_desc", operator=OPR.ANY)
@@ -249,5 +252,5 @@ if __name__ == "__main__":
                 pbar.desc = file.stem
                 _main(file)
     except Exception as e:
-        log.exception(file)  # pyright: ignore[reportPossiblyUnboundVariable]
+        log.exception(file)
         log.exception(e)
