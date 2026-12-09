@@ -134,33 +134,6 @@ def replace_value_in_list_dict(d_or_lst: Mapping[str, Any] | list, k_or_idx: int
                     replace_value_in_list_dict(d_or_lst[key], index, old_v, new_v, recursive=recursive)  # ty: ignore[invalid-argument-type]
 
 
-def replace_str(d: Mapping[str, Any] | Sequence[str], old: str, new: str, count: int = -1, *, recursive: bool = True) -> None:
-    if not isinstance(d, (dict, list)):
-        return
-    if not recursive:
-        if isinstance(d, dict):
-            for key, val in d.items():
-                if isinstance(val, str):
-                    d[key] = val.replace(old, new, count)
-        elif isinstance(d, list):
-            for index, val in enumerate(d):
-                if isinstance(val, str):
-                    d[index] = val.replace(old, new, count)
-        return
-    if isinstance(d, dict):
-        for key, val in d.items():
-            if isinstance(val, str):
-                d[key] = val.replace(old, new, count)
-            elif isinstance(val, (dict, list)):
-                replace_str(val, old, new, count, recursive=recursive)
-    elif isinstance(d, list):
-        for index, val in enumerate(d):
-            if isinstance(val, str):
-                d[index] = d[index].replace(old, new, count)
-            elif isinstance(val, (dict, list)):
-                replace_str(val, old, new, count, recursive=recursive)
-
-
 class Properties(TypedDict):
     desc: str
     fan_id: str

@@ -5,7 +5,7 @@ from pathlib import Path
 from loguru import logger
 from tqdm import tqdm
 
-from a import OPR, Emote, del_keys, replace_str, sort_list_dict
+from a import OPR, Emote, del_keys, sort_list_dict
 
 log = logger.bind(user="S.ei")
 
@@ -23,14 +23,10 @@ def _p_main(item: Emote) -> None:
     del_keys(item, "resource_type", 0)
     if "emote" in item:
         sort_list_dict(item["emote"], "id", "text")
-    replace_str(item, "http://", "https://")
-    replace_str(item, "https://i1.hdslb.com", "https://i0.hdslb.com")
-    replace_str(item, "https://i2.hdslb.com", "https://i0.hdslb.com")
-    # replace_str(item, "fasle", "false")
 
 
 def _main(path: Path) -> None:
-    src = path.read_text("utf-8")
+    src = path.read_text("utf-8").replace("http://", "https://").replace("https://i1.hdslb.com", "https://i0.hdslb.com").replace("https://i2.hdslb.com", "https://i0.hdslb.com")
     item: Emote = json.loads(src)
     _p_main(item)
     target = json.dumps(item, ensure_ascii=False, separators=(",", ":"), indent="\t")

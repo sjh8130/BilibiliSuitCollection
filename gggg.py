@@ -461,7 +461,6 @@ def _p_emote_main(item: Emote) -> None:
     del_keys(item, "resource_type", 0)
     if "emote" in item:
         sort_list_dict(item["emote"], "id", "text")
-    # replace_str(item, "fasle", "false")
 
 
 def _main222(blob: git_filter_repo.Blob) -> None:

@@ -7,7 +7,7 @@ from pathlib import Path
 from loguru import logger
 from tqdm import tqdm
 
-from a import OPR, X1, Properties, del_keys, replace_str, sort_list_dict, sort_p6_emoji, sort_str_list
+from a import OPR, X1, Properties, del_keys, sort_list_dict, sort_p6_emoji, sort_str_list
 
 log = logger.bind(user="S.i")
 AA = "https://i0.hdslb.com/bfs/activity-plat/static/20240223/3334b2daefb8be78dcc25a7ec37d60fe/sVvHUQ5IPV.png"
@@ -211,14 +211,10 @@ def _p_main(item: X1) -> None:
     del_keys(item, "user_vas_order", operator=OPR.ANY)
     del_keys(item, "properties", {})
     del_keys(item, "suit_items", {})
-    replace_str(item, "http://", "https://")
-    replace_str(item, "https://i1.hdslb.com", "https://i0.hdslb.com")
-    replace_str(item, "https://i2.hdslb.com", "https://i0.hdslb.com")
-    # replace_str(item, "fasle", "false")
 
 
 def _main(path: Path) -> None:
-    src = path.read_text(encoding="utf-8")
+    src = path.read_text(encoding="utf-8").replace("http://", "https://").replace("https://i1.hdslb.com", "https://i0.hdslb.com").replace("https://i2.hdslb.com", "https://i0.hdslb.com")
     if path.suffix == ".jsonl":
         target = ""
         for line in src.splitlines():
